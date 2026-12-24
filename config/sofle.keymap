@@ -7,6 +7,7 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
 
 #define BASE 0
 #define LOWER 1
@@ -21,6 +22,14 @@
             timeout-ms = <50>;
             key-positions = <0 1>;
             bindings = <&studio_unlock>;
+        };
+
+        // Both Shift keys together
+        combo_caps_word {
+            timeout-ms = <80>;
+            key-positions = <36 49>;
+            bindings = <&caps_word>;
+            layers = <BASE>;
         };
     };
 };
@@ -121,6 +130,7 @@
 
             // ------------------------------------------------------------------------------------------------------------
             // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |       |
+            // U / O: word left / right, M / . : line start / end
             // Q: Spotlight, W: Mission Control, E: screenshot toolbar
             // |       | SPOT | MCTL | SHOT  |       |      |                | PGUP |      |   ^   |      |       |       |
             // |       | ALT  | CTRL | SHIFT |       | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC |
@@ -129,9 +139,9 @@
 
             bindings = <
 &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                    &trans     &trans    &trans    &trans     &trans   &trans
-&trans      &kp LG(SPACE)       &kp LC(UP)     &kp LG(LS(N5))   &trans        &trans                          &kp PG_UP  &trans    &kp UP    &trans     &trans   &trans
+&trans      &kp LG(SPACE)       &kp LC(UP)     &kp LG(LS(N5))   &trans        &trans                          &kp PG_UP  &kp LA(LEFT)  &kp UP    &kp LA(RIGHT)  &trans   &trans
 &trans      &kp LALT      &kp LCTRL     &kp LSHFT     &trans        &kp CLCK                        &kp PG_DN  &kp LEFT  &kp DOWN  &kp RIGHT  &kp DEL  &kp BSPC
-&trans      &kp LG(Z)    &kp LG(X)     &kp LG(C)    &kp LG(V)   &trans        &trans    &trans  &trans     &trans    &trans    &trans     &trans   &trans
+&trans      &kp LG(Z)    &kp LG(X)     &kp LG(C)    &kp LG(V)   &trans        &trans    &trans  &trans     &kp LG(LEFT)  &trans    &kp LG(RIGHT)  &trans   &trans
                           &trans        &trans        &trans        &trans        &trans    &trans  &trans     &trans    &trans    &trans
             >;
 
@@ -140,12 +150,12 @@
         };
 
         adjust_layer {
-            // Top row: Bluetooth. Q/W: screen brightness, E/R/T: previous, play/pause, next
+            // Top row: Bluetooth. Esc: switch between USB and Bluetooth. Q/W: screen brightness, E/R/T: previous, play/pause, next
 
             display-name = "adjust";
             bindings = <
 &bt BT_CLR         &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4                               &none  &none  &none  &none  &none  &none
-&none              &kp C_BRI_DN     &kp C_BRI_UP     &kp C_PREV       &kp C_PP         &kp C_NEXT                                 &none  &none  &none  &none  &none  &none
+&out OUT_TOG       &kp C_BRI_DN     &kp C_BRI_UP     &kp C_PREV       &kp C_PP         &kp C_NEXT                                 &none  &none  &none  &none  &none  &none
 &none              &none            &none            &none            &none            &none                                      &none  &none  &none  &none  &none  &none
 &none              &none            &none            &none            &none            &none            &trans             &none  &none  &none  &none  &none  &none  &none
                                     &none            &none            &none            &none            &none              &none  &none  &none  &none  &none
