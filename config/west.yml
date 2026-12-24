@@ -15,6 +15,6 @@ manifest:
 
     - name: zmk-nice-oled
       remote: mctechnology17
-      revision: main
+      revision: zmk-v0.3
   self:
     path: config
